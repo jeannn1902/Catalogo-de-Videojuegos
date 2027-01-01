@@ -1,0 +1,156 @@
+[
+    {
+        "id": 2,
+        "nombre": "Halo",
+        "anio": 2014,
+        "multijugador": true,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 3,
+        "nombre": "Minecraft",
+        "anio": 2009,
+        "multijugador": true,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 4,
+        "nombre": "Roblox",
+        "anio": 1998,
+        "multijugador": true,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 5,
+        "nombre": "Dragon City",
+        "anio": 2000,
+        "multijugador": true,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 6,
+        "nombre": "Last Day On Earth",
+        "anio": 2020,
+        "multijugador": true,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 7,
+        "nombre": "Pong",
+        "anio": 1972,
+        "multijugador": false,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 8,
+        "nombre": "Super Mario Bros.",
+        "anio": 1985,
+        "multijugador": false,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 9,
+        "nombre": "Minecraft 2",
+        "anio": 2011,
+        "multijugador": false,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 10,
+        "nombre": "Grand Theft Auto V",
+        "anio": 2013,
+        "multijugador": false,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 11,
+        "nombre": "Tetris",
+        "anio": 1985,
+        "multijugador": false,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 12,
+        "nombre": "Free Fire",
+        "anio": 2017,
+        "multijugador": true,
+        "estado": "Jugando"
+    },
+    {
+        "id": 13,
+        "nombre": "Block Blast!",
+        "anio": 2022,
+        "multijugador": false,
+        "estado": "Jugando"
+    },
+    {
+        "id": 14,
+        "nombre": "EA SPORTS FC Futbol Mobile 27",
+        "anio": 2016,
+        "multijugador": true,
+        "estado": "Completado"
+    },
+    {
+        "id": 15,
+        "nombre": "Subway Surfers",
+        "anio": 2012,
+        "multijugador": false,
+        "estado": "Jugando"
+    },
+    {
+        "id": 16,
+        "nombre": "Plants vs. Zombies",
+        "anio": 2014,
+        "multijugador": false,
+        "estado": "Completado"
+    },
+    {
+        "id": 17,
+        "nombre": "8 Ball Pool",
+        "anio": 2013,
+        "multijugador": true,
+        "estado": "Jugando"
+    },
+    {
+        "id": 18,
+        "nombre": "Among Us",
+        "anio": 2018,
+        "multijugador": true,
+        "estado": "Completado"
+    },
+    {
+        "id": 19,
+        "nombre": "Snake Snack!",
+        "anio": 2026,
+        "multijugador": false,
+        "estado": "Jugando"
+    },
+    {
+        "id": 20,
+        "nombre": "Clash Royale",
+        "anio": 2016,
+        "multijugador": true,
+        "estado": "Pendiente"
+    },
+    {
+        "id": 21,
+        "nombre": "Banana Kong",
+        "anio": 2013,
+        "multijugador": false,
+        "estado": "Completado"
+    },
+    {
+        "id": 22,
+        "nombre": "Halo 2: Anniversary",
+        "anio": 2014,
+        "multijugador": false,
+        "estado": "Jugando"
+    },
+    {
+        "id": 23,
+        "nombre": "Gears of War: Ultimate Edition para Windows 10",
+        "anio": 2015,
+        "multijugador": false,
+        "estado": "Completado"
+    }
+]
