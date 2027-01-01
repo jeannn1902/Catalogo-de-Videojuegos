@@ -58,6 +58,8 @@ ESTILO_BOTON = {
     "cursor": "hand2",
 }
 
+# 56
+
 
 def configurar_dpi():
     """
@@ -366,22 +368,31 @@ def crear_ventana():
     # Contenedor de vista Agregar
     vista_agregar = tk.Frame(area_contenido, bg=COLOR_FONDO)
 
-    tk.Label(vista_agregar, text="Agregar videojuego", **ESTILO_TITULO).pack(
-        padx=30, pady=(15, 0), anchor="w"
-    )
+    tk.Label(
+        vista_agregar, 
+        text="Agregar videojuego", 
+        **ESTILO_TITULO
+    ).pack(padx=30, pady=(15, 0), anchor="w")
     tk.Label(
         vista_agregar,
         text="Registra un nuevo título en tu colección.",
         **ESTILO_SUBTITULO,
     ).pack(padx=30, pady=0, anchor="w")
 
+    # Contenedor agregar
+    contenedor_agregar = tk.Frame(vista_agregar, bg=COLOR_FONDO)
+    contenedor_agregar.pack(fill="both", expand=True, padx=30, pady=25)
+    contenedor_agregar.columnconfigure(0, weight=3)
+    contenedor_agregar.columnconfigure(1, weight=2)
+    contenedor_agregar.rowconfigure(0, weight=1)
+
     # ---------------------------------------------------------------------------
     # FORMULARIO DE VISTA AGREGAR
     # ---------------------------------------------------------------------------
 
     # Contenedor formulario de Vista Agregar
-    contenedor_formulario = tk.Frame(vista_agregar, bg=COLOR_TARJETA)
-    contenedor_formulario.pack(fill="x", padx=30, pady=(25, 0))
+    contenedor_formulario = tk.Frame(contenedor_agregar, bg=COLOR_TARJETA)
+    contenedor_formulario.grid(row=0, column=0, sticky="new", padx=(0, 12))
 
     # Label para nombre y Entry para nombre
     tk.Label(
@@ -501,6 +512,58 @@ def crear_ventana():
         font=(FUENTE, 10)
     )
     lbl_mensaje_agregar.pack(anchor="w", padx=25, pady=(0, 20))
+
+    # Panel información y contenido
+    panel_info_agregar = tk.Frame(
+        contenedor_agregar,
+        bg=COLOR_TARJETA
+    )
+    panel_info_agregar.grid(row=0, column=1, sticky="new")
+
+    tk.Label(
+        panel_info_agregar, 
+        text="Guía rápida", 
+        bg=COLOR_TARJETA,
+        fg=COLOR_TEXTO,
+        font=(FUENTE, 13, "bold"),
+    ).pack(anchor="w", padx=25, pady=(20, 8))
+
+    tk.Label(
+        panel_info_agregar, 
+        text=(
+            "• El nombre del juego no puede estar vacío.\n\n"
+            "• El año de lanzamiento debe ser un número entero entre 1970 y 2030.\n\n"
+            "• Selecciona si el videojuego tiene modo multijugador.\n\n"
+            "• El estado inicial será 'Pendiente'."
+        ), 
+        bg=COLOR_TARJETA,
+        fg=COLOR_TEXTO,
+        font=(FUENTE, 10),
+        justify="left",
+        wraplength=420,
+    ).pack(anchor="w", padx=25, pady=(5, 20))
+
+    # Divisor de 1px: lbl reglas de validación y subtitulo último juego...
+    tk.Frame(panel_info_agregar, bg=SUPERFICIE_SECUNDARIA, height=1).pack(
+        fill="x", padx=25, pady=(4, 18)
+    )
+
+    tk.Label(
+        panel_info_agregar, 
+        text="Último juego registrado", 
+        bg=COLOR_TARJETA,
+        fg=COLOR_TEXTO_SUAVE,
+        font=(FUENTE, 12, "bold"),
+    ).pack(anchor="w", padx=25, pady=(24, 4))
+
+    lbl_ultimo_agregado = tk.Label(
+        panel_info_agregar, 
+        text="Sin registros aún.", 
+        bg=COLOR_TARJETA,
+        fg=COLOR_TEXTO_SUAVE,
+        font=(FUENTE, 10, "bold"),
+    )
+    lbl_ultimo_agregado.pack(anchor="w", padx=25, pady=(0, 20))
 
 
     # ===========================================================================
@@ -763,6 +826,21 @@ def crear_ventana():
                 )
 
 
+    def actualizar_ultimo_agregado():
+        juegos = cargar_juegos()
+        if not juegos:
+            lbl_ultimo_agregado.config(
+                text="Sin registros aún.",
+                fg=COLOR_TEXTO_SUAVE,
+            )
+        else:
+            ultimo = juegos[-1]
+            lbl_ultimo_agregado.config(
+                text=f"{ultimo['nombre']} {ultimo['anio']} • {ultimo['estado']}",
+                fg=COLOR_ACENTO,
+            )
+
+
     def actualizar_tabla():
         for fila in tabla_juegos.get_children():
             tabla_juegos.delete(fila)
@@ -831,6 +909,7 @@ def crear_ventana():
             actualizar_estadisticas()   
             actualizar_recientes()
             actualizar_tabla()
+            actualizar_ultimo_agregado()
         else:
             lbl_mensaje_agregar.config(
                 text="¡Año inválido!. Ingresa un año dentro del rango (1970 - 2030)", 
@@ -858,6 +937,7 @@ def crear_ventana():
             actualizar_tabla()
             actualizar_estadisticas()
             actualizar_recientes()
+            actualizar_ultimo_agregado()
         else:
             lbl_mensaje_biblio.config(
                 text="No se pudo actualizar el estado.",
@@ -893,6 +973,7 @@ def crear_ventana():
             actualizar_tabla()
             actualizar_estadisticas()
             actualizar_recientes()
+            actualizar_ultimo_agregado()
         else:
             lbl_mensaje_biblio.config(
                 text="No se pudo eliminar el juego.",
@@ -912,6 +993,7 @@ def crear_ventana():
     actualizar_estadisticas()
     actualizar_recientes()
     actualizar_tabla()
+    actualizar_ultimo_agregado()
 
     ventana.mainloop()
 
