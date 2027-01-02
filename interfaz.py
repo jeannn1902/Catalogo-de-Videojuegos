@@ -23,10 +23,12 @@ from logica_negocio import (
 
 COLOR_FONDO = "#0f172a"
 COLOR_TARJETA = "#1e293b"
+COLOR_FONDO_BARRA_LATERAL = "#4c4949"
 COLOR_ACENTO = "#38bdf8"
 COLOR_TEXTO = "#f8fafc"
 COLOR_TEXTO_SUAVE = "#94a3b8"
 SUPERFICIE_SECUNDARIA = "#334155"
+COLOR_DIVISOR = "#6b7a8f"
 
 FUENTE = "Segoe UI"
 
@@ -34,16 +36,28 @@ FUENTE = "Segoe UI"
 # Estilos de los elementos gráficos
 # ==================================================
 
-ESTILO_LABEL = {"bg": COLOR_FONDO, "fg": COLOR_TEXTO, "font": (FUENTE, 12)}
+ESTILO_LABEL = {
+    "bg": COLOR_FONDO, 
+    "fg": COLOR_TEXTO, 
+    "font": (FUENTE, 12)
+}
 
-ESTILO_TITULO = {"bg": COLOR_FONDO, "fg": COLOR_TEXTO, "font": (FUENTE, 22, "bold")}
+ESTILO_TITULO = {
+    "bg": COLOR_FONDO, 
+    "fg": COLOR_TEXTO, 
+    "font": (FUENTE, 16, "bold")
+}
 
-ESTILO_SUBTITULO = {"bg": COLOR_FONDO, "fg": COLOR_TEXTO_SUAVE, "font": (FUENTE, 10)}
+ESTILO_SUBTITULO = {
+    "bg": COLOR_FONDO, 
+    "fg": COLOR_TEXTO_SUAVE, 
+    "font": (FUENTE, 10)
+}
 
 ESTILO_TITULO_APP = {
     "bg": COLOR_TARJETA,
     "fg": COLOR_ACENTO,
-    "font": (FUENTE, 14, "bold"),
+    "font": (FUENTE, 16, "bold"),
 }
 
 ESTILO_BOTON = {
@@ -90,6 +104,15 @@ def activar_barra_oscura(ventana):
         pass
 
 
+def crear_divisor_horizontal(padre, padx=0, pady=(0, 0), color=COLOR_DIVISOR):
+    """
+    Crea una línea divisora horizontal de 1px dentro del contenedor 
+    donde sea instanciado.
+    """
+    
+    divisor_h = tk.Frame(padre, bg=color, height=1)
+    divisor_h.pack(fill="x", padx=padx, pady=pady)
+
 
 def crear_ventana():
     """
@@ -111,16 +134,22 @@ def crear_ventana():
     # ======================================================================
 
     # Tarjeta contenedora: barra_lateral (Frame)
-    barra_lateral = tk.Frame(ventana, bg=COLOR_TARJETA, width=260)
+    barra_lateral = tk.Frame(ventana, bg=COLOR_TARJETA, width=250)
     barra_lateral.pack(side="left", fill="y")
     barra_lateral.pack_propagate(False)
 
+    # Divisor vertical
+    tk.Frame(ventana, bg=COLOR_DIVISOR, width=1).pack(side="left", fill="y")
+
     titulo_app = tk.Label(barra_lateral, text="CATÁLOGO", **ESTILO_TITULO_APP)
-    titulo_app.pack(padx=20, pady=(30, 25))
+    titulo_app.pack(padx=20, pady=(25, 10))
+
+    # Divisor horizontal
+    crear_divisor_horizontal(barra_lateral, padx=15, pady=(30, 23))
 
     # Contenedores de botones de navegación
     contenedor_btn_inicio = tk.Frame(barra_lateral, bg=COLOR_TARJETA)
-    contenedor_btn_inicio.pack(fill="x", padx=12, pady=5)
+    contenedor_btn_inicio.pack(fill="x", padx=12, pady=(3, 5))
 
     btn_inicio = tk.Button(
         contenedor_btn_inicio, text="Inicio", **ESTILO_BOTON, padx=12
@@ -161,18 +190,29 @@ def crear_ventana():
     vista_inicio = tk.Frame(area_contenido, bg=COLOR_FONDO)
     vista_inicio.pack(fill="both", expand=True)
 
-    tk.Label(vista_inicio, text="Bienvenido a tu Catálogo", **ESTILO_TITULO).pack(
-        padx=30, pady=(15, 0), anchor="w"
-    )
+    # Contenedor de encabezado inicio
+    contenedor_encabezado_inicio = tk.Frame(vista_inicio, bg=COLOR_FONDO)
+    contenedor_encabezado_inicio.pack(padx=25, pady=(25, 0), anchor="w")
+
     tk.Label(
-        vista_inicio,
+        contenedor_encabezado_inicio, 
+        text="Bienvenido a tu Catálogo", 
+        pady=0,
+        **ESTILO_TITULO
+    ).pack(anchor="w", pady=0)
+    tk.Label(
+        contenedor_encabezado_inicio,
         text="Administra y consulta el estado de tu colección de videojuegos.",
+        pady=0,
         **ESTILO_SUBTITULO,
-    ).pack(padx=30, pady=0, anchor="w")
+    ).pack(anchor="w", pady=0)
+
+    # Divisor horizontal 
+    crear_divisor_horizontal(vista_inicio, padx=25, pady=(12, 5))
 
     # Contenedor general de las tarjetas
     contenedor_tarjetas = tk.Frame(vista_inicio, bg=COLOR_FONDO)
-    contenedor_tarjetas.pack(fill="x", padx=30, pady=(25, 0))
+    contenedor_tarjetas.pack(fill="x", padx=25, pady=(20, 0))
 
     # ---------------------------------------------------------------------------
     # TARJETA 'TOTAL' Y CONTENIDO...
@@ -187,7 +227,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO_SUAVE,
         font=(FUENTE, 10),
-    ).pack(anchor="w", padx=20, pady=(10, 3))
+    ).pack(anchor="w", padx=25, pady=(10, 3))
 
     lbl_total = tk.Label(
         tarjeta_total,
@@ -196,7 +236,7 @@ def crear_ventana():
         fg=COLOR_ACENTO,
         font=(FUENTE, 24, "bold"),
     )
-    lbl_total.pack(anchor="w", padx=20, pady=(3, 10))
+    lbl_total.pack(anchor="w", padx=25, pady=(3, 10))
 
     # ---------------------------------------------------------------------------
     # TARJETA 'PENDIENTES' Y CONTENIDO...
@@ -211,7 +251,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO_SUAVE,
         font=(FUENTE, 10),
-    ).pack(anchor="w", padx=20, pady=(10, 3))
+    ).pack(anchor="w", padx=25, pady=(10, 3))
 
     lbl_pendientes = tk.Label(
         tarjeta_pendientes,
@@ -220,7 +260,7 @@ def crear_ventana():
         fg=COLOR_ACENTO,
         font=(FUENTE, 24, "bold"),
     )
-    lbl_pendientes.pack(anchor="w", padx=20, pady=(3, 10))
+    lbl_pendientes.pack(anchor="w", padx=25, pady=(3, 10))
 
     # ---------------------------------------------------------------------------
     # TARJETA 'JUGANDO' Y CONTENIDO...
@@ -235,7 +275,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO_SUAVE,
         font=(FUENTE, 10),
-    ).pack(anchor="w", padx=20, pady=(10, 3))
+    ).pack(anchor="w", padx=25, pady=(10, 3))
 
     lbl_jugando = tk.Label(
         tarjeta_jugando,
@@ -244,7 +284,7 @@ def crear_ventana():
         fg=COLOR_ACENTO,
         font=(FUENTE, 24, "bold"),
     )
-    lbl_jugando.pack(anchor="w", padx=20, pady=(3, 10))
+    lbl_jugando.pack(anchor="w", padx=25, pady=(3, 10))
 
     # ---------------------------------------------------------------------------
     # TARJETA 'COMPLETADOS' Y CONTENIDO...
@@ -258,7 +298,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO_SUAVE,
         font=(FUENTE, 10),
-    ).pack(anchor="w", padx=20, pady=(10, 3))
+    ).pack(anchor="w", padx=25, pady=(10, 3))
 
     lbl_completados = tk.Label(
         tarjeta_completados,
@@ -267,14 +307,17 @@ def crear_ventana():
         fg=COLOR_ACENTO,
         font=(FUENTE, 24, "bold"),
     )
-    lbl_completados.pack(anchor="w", padx=20, pady=(3, 10))
+    lbl_completados.pack(anchor="w", padx=25, pady=(3, 10))
 
     # ---------------------------------------------------------------------------
     # CONTENEDOR INFERIOR: Panel Recientes y Contenedor Acciones Rápidas
     # ---------------------------------------------------------------------------
 
+    # Divisor de tarjetas y contenedor inferior
+    crear_divisor_horizontal(vista_inicio, padx=25, pady=(25, 0))
+
     contenedor_inferior = tk.Frame(vista_inicio, bg=COLOR_FONDO)
-    contenedor_inferior.pack(fill="both", expand=True, padx=30, pady=20)
+    contenedor_inferior.pack(fill="both", expand=True, padx=25, pady=20)
     contenedor_inferior.columnconfigure(0, weight=2)
     contenedor_inferior.columnconfigure(1, weight=1)
     contenedor_inferior.rowconfigure(0, weight=1)
@@ -284,7 +327,7 @@ def crear_ventana():
     # ========================================
 
     panel_recientes = tk.Frame(contenedor_inferior, bg=COLOR_TARJETA)
-    panel_recientes.grid(row=0, column=0, sticky="nsew", padx=(0, 12))
+    panel_recientes.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
 
     tk.Label(
         panel_recientes,
@@ -292,11 +335,14 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
         font=(FUENTE, 13, "bold"),
-    ).pack(anchor="w", padx=20, pady=(18, 12))
+    ).pack(anchor="w", padx=25, pady=(10, 5))
+
+    # Divisor
+    crear_divisor_horizontal(panel_recientes, padx=25, pady=(0, 15))
 
     # Contenedor lista_recientes()
     lista_recientes = tk.Frame(panel_recientes, bg=COLOR_TARJETA)
-    lista_recientes.pack(fill="both", expand=True, padx=20, pady=(0, 18))
+    lista_recientes.pack(fill="both", expand=True, padx=25, pady=(0, 18))
 
     # Tabla: Juegos recientes
     tabla_recientes = ttk.Treeview(
@@ -330,7 +376,10 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
         font=(FUENTE, 13, "bold"),
-    ).pack(anchor="w", padx=20, pady=(18, 12))
+    ).pack(anchor="w", padx=25, pady=(10, 5))
+
+    # Divisor
+    crear_divisor_horizontal(panel_acciones, padx=25, pady=(0, 15))
 
     btn_rapido_agregar = tk.Button(
         panel_acciones,
@@ -344,7 +393,7 @@ def crear_ventana():
         activebackground=COLOR_ACENTO,
         command=lambda: mostrar_vista("agregar"),
     )
-    btn_rapido_agregar.pack(fill="x", padx=20, pady=(0, 10), ipady=4)
+    btn_rapido_agregar.pack(fill="x", padx=25, pady=(0, 10), ipady=4)
 
     btn_rapido_biblioteca = tk.Button(
         panel_acciones,
@@ -358,7 +407,7 @@ def crear_ventana():
         activebackground=COLOR_ACENTO,
         command=lambda: mostrar_vista("biblioteca"),
     )
-    btn_rapido_biblioteca.pack(fill="x", padx=20, pady=(0, 10), ipady=4)
+    btn_rapido_biblioteca.pack(fill="x", padx=25, pady=(0, 10), ipady=4)
 
 
     # ===========================================================================
@@ -368,20 +417,29 @@ def crear_ventana():
     # Contenedor de vista Agregar
     vista_agregar = tk.Frame(area_contenido, bg=COLOR_FONDO)
 
-    tk.Label(
-        vista_agregar, 
-        text="Agregar videojuego", 
-        **ESTILO_TITULO
-    ).pack(padx=30, pady=(15, 0), anchor="w")
-    tk.Label(
-        vista_agregar,
-        text="Registra un nuevo título en tu colección.",
-        **ESTILO_SUBTITULO,
-    ).pack(padx=30, pady=0, anchor="w")
+    # Contenedor encabezado agregar
+    contenedor_encabezado_agregar = tk.Frame(vista_agregar, bg=COLOR_FONDO)
+    contenedor_encabezado_agregar.pack(padx=25, pady=(25, 0), anchor="w")
 
-    # Contenedor agregar
+    tk.Label(
+        contenedor_encabezado_agregar, 
+        text="Agregar videojuego", 
+        pady=0,
+        **ESTILO_TITULO
+    ).pack(anchor="w", pady=0)
+    tk.Label(
+        contenedor_encabezado_agregar,
+        text="Registra un nuevo título en tu colección.",
+        pady=0,
+        **ESTILO_SUBTITULO,
+    ).pack(anchor="w", pady=0)
+
+    # Divisor horizontal
+    crear_divisor_horizontal(vista_agregar, padx=25, pady=(12, 5))
+
+    # Contenedor tarjetas Agregar
     contenedor_agregar = tk.Frame(vista_agregar, bg=COLOR_FONDO)
-    contenedor_agregar.pack(fill="both", expand=True, padx=30, pady=25)
+    contenedor_agregar.pack(fill="both", expand=True, padx=25, pady=20)
     contenedor_agregar.columnconfigure(0, weight=3)
     contenedor_agregar.columnconfigure(1, weight=2)
     contenedor_agregar.rowconfigure(0, weight=1)
@@ -392,7 +450,18 @@ def crear_ventana():
 
     # Contenedor formulario de Vista Agregar
     contenedor_formulario = tk.Frame(contenedor_agregar, bg=COLOR_TARJETA)
-    contenedor_formulario.grid(row=0, column=0, sticky="new", padx=(0, 12))
+    contenedor_formulario.grid(row=0, column=0, sticky="new", padx=(0, 10))
+
+    tk.Label(
+        contenedor_formulario, 
+        text="Formulario de videojuego", 
+        bg=COLOR_TARJETA,
+        fg=COLOR_TEXTO,
+        font=(FUENTE, 13, "bold"),
+    ).pack(anchor="w", padx=25, pady=(10, 5))
+
+    # Divisor
+    crear_divisor_horizontal(contenedor_formulario, padx=25, pady=(0, 15))
 
     # Label para nombre y Entry para nombre
     tk.Label(
@@ -401,7 +470,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
         font=(FUENTE, 10, "bold"),
-    ).pack(anchor="w", padx=25, pady=(25, 5))
+    ).pack(anchor="w", padx=25, pady=(0, 5))
 
     entry_nombre = tk.Entry(
         contenedor_formulario, 
@@ -410,12 +479,12 @@ def crear_ventana():
         insertbackground=COLOR_TEXTO,
         relief="flat",
         bd=0,
-        highlightthickness=8,
+        highlightthickness=6,
         highlightbackground=SUPERFICIE_SECUNDARIA,
         highlightcolor=SUPERFICIE_SECUNDARIA,
-        font=(FUENTE, 11)
+        font=(FUENTE, 10)
     )
-    entry_nombre.pack(fill="x", padx=25, pady=(0, 15))
+    entry_nombre.pack(fill="x", padx=25, pady=(0, 25))
 
     # Label para Año de lanzamiento y Entry para Año de lanzamiento
     tk.Label(
@@ -424,7 +493,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
         font=(FUENTE, 10, "bold"),
-    ).pack(anchor="w", padx=25, pady=(25, 5))
+    ).pack(anchor="w", padx=25, pady=(0, 5))
 
     entry_anio = tk.Entry(
         contenedor_formulario, 
@@ -433,12 +502,15 @@ def crear_ventana():
         insertbackground=COLOR_TEXTO,
         relief="flat",
         bd=0,
-        highlightthickness=8,
+        highlightthickness=6,
         highlightbackground=SUPERFICIE_SECUNDARIA,
         highlightcolor=SUPERFICIE_SECUNDARIA,
-        font=(FUENTE, 11),
+        font=(FUENTE, 10),
     )
-    entry_anio.pack(fill="x", padx=25, pady=(0, 15))
+    entry_anio.pack(fill="x", padx=25, pady=(0, 25))
+
+    # Divisor
+    crear_divisor_horizontal(contenedor_formulario, padx=25, pady=(0, 15))
 
     # BooleanVar y StringVar para Multijugador y Estado Inicial
     var_multijugador = tk.BooleanVar(value=False)
@@ -453,7 +525,10 @@ def crear_ventana():
         selectcolor=SUPERFICIE_SECUNDARIA,
         font=(FUENTE, 10, "bold")
     )
-    chk_multijugador.pack(anchor="w", padx=25, pady=(10, 15))
+    chk_multijugador.pack(anchor="w", padx=25, pady=(0, 15))
+
+    # Divisor
+    crear_divisor_horizontal(contenedor_formulario, padx=25, pady=(0, 15))
 
     # Label para Estado Inicial
     tk.Label(
@@ -462,7 +537,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
         font=(FUENTE, 10, "bold"),
-    ).pack(anchor="w", padx=25, pady=(5, 5))
+    ).pack(anchor="w", padx=25, pady=(0, 0))
 
     # StringVar y OptionMenu para Pendiente
     var_estado = tk.StringVar(value="Pendiente")
@@ -486,7 +561,10 @@ def crear_ventana():
         activebackground=COLOR_ACENTO, 
         bd=0
     )
-    menu_estado.pack(anchor="w", padx=25, pady=(0, 20))
+    menu_estado.pack(anchor="w", padx=25, pady=(0, 25))
+
+    # Divisor
+    crear_divisor_horizontal(contenedor_formulario, padx=25, pady=(0, 15))
 
     # ========================================
     # BOTÓN y FUNCIÓN 'GUARDAR VIDEOJUEGO'
@@ -502,7 +580,7 @@ def crear_ventana():
         bd=0,
         cursor="hand2"
     )
-    btn_guardar.pack(anchor="w", padx=25, pady=(0, 20), ipadx=20, ipady=6)
+    btn_guardar.pack(anchor="w", padx=25, pady=(15, 10), ipadx=20, ipady=6)
 
     lbl_mensaje_agregar = tk.Label(
         contenedor_formulario,
@@ -511,7 +589,7 @@ def crear_ventana():
         fg=COLOR_TEXTO,
         font=(FUENTE, 10)
     )
-    lbl_mensaje_agregar.pack(anchor="w", padx=25, pady=(0, 20))
+    lbl_mensaje_agregar.pack(anchor="w", padx=25, pady=(0, 10))
 
     # Panel información y contenido
     panel_info_agregar = tk.Frame(
@@ -526,15 +604,18 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
         font=(FUENTE, 13, "bold"),
-    ).pack(anchor="w", padx=25, pady=(20, 8))
+    ).pack(anchor="w", padx=25, pady=(10, 5))
+
+    # Divisor
+    crear_divisor_horizontal(panel_info_agregar, padx=25, pady=(0, 15))
 
     tk.Label(
         panel_info_agregar, 
         text=(
-            "• El nombre del juego no puede estar vacío.\n\n"
+            "• El nombre del juego no puede estar vacío (obligatorio).\n\n"
             "• El año de lanzamiento debe ser un número entero entre 1970 y 2030.\n\n"
-            "• Selecciona si el videojuego tiene modo multijugador.\n\n"
-            "• El estado inicial será 'Pendiente'."
+            "• Selecciona si el videojuego tiene modo multijugador (opcional).\n\n"
+            "• Estado opcional. Si no se selecciona, será por defecto 'Pendiente'."
         ), 
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
@@ -543,10 +624,8 @@ def crear_ventana():
         wraplength=420,
     ).pack(anchor="w", padx=25, pady=(5, 20))
 
-    # Divisor de 1px: lbl reglas de validación y subtitulo último juego...
-    tk.Frame(panel_info_agregar, bg=SUPERFICIE_SECUNDARIA, height=1).pack(
-        fill="x", padx=25, pady=(4, 18)
-    )
+    # Divisor
+    crear_divisor_horizontal(panel_info_agregar, padx=25, pady=(0, 15))
 
     tk.Label(
         panel_info_agregar, 
@@ -572,15 +651,26 @@ def crear_ventana():
 
     # Contenedor de vista Biblioteca
     vista_biblioteca = tk.Frame(area_contenido, bg=COLOR_FONDO)
+
+    # Contenedor encabezado biblioteca
+    contenedor_encabezado_biblio = tk.Frame(vista_biblioteca, bg=COLOR_FONDO)
+    contenedor_encabezado_biblio.pack(padx=25, pady=(25, 0), anchor="w")
     
-    tk.Label(vista_biblioteca, text="Tu biblioteca", **ESTILO_TITULO).pack(
-        padx=30, pady=(15, 0), anchor="w"
-    )
     tk.Label(
-        vista_biblioteca, 
+        contenedor_encabezado_biblio, 
+        text="Tu biblioteca",
+        pady=0,
+        **ESTILO_TITULO
+    ).pack(anchor="w", pady=0)
+    tk.Label(
+        contenedor_encabezado_biblio, 
         text="Consulta y administra todos tus videojuegos registrados.", 
+        pady=0,
         **ESTILO_SUBTITULO,
-    ).pack(padx=30, pady=0, anchor="w")
+    ).pack(anchor="w", pady=0)
+
+    # Divisor
+    crear_divisor_horizontal(vista_biblioteca, padx=25, pady=(12, 5))
 
     # ---------------------------------------------------------------------------
     # CONTENEDOR DE TABLA, CREAR Y CONFIGURAR TABLA. BARRA ACCIONES RÁPIDAS
@@ -592,7 +682,7 @@ def crear_ventana():
         vista_biblioteca,
         bg=COLOR_TARJETA
     )
-    contenedor_tabla.pack(fill="both", expand=True, padx=30, pady=(25, 10))
+    contenedor_tabla.pack(fill="both", expand=True, padx=25, pady=(0, 10))
 
     # Configura el estilo y tema 'clam' para la tabla
     estilo = ttk.Style()
@@ -672,9 +762,12 @@ def crear_ventana():
     tabla_juegos.tag_configure("par", background=COLOR_TARJETA)
     tabla_juegos.tag_configure("impar", background="#28364d")
 
+    # Divisor
+    crear_divisor_horizontal(vista_biblioteca, padx=25, pady=(0, 10))
+
     # Contendor de Acciones Rápidas biblioteca
     barra_acciones_biblio = tk.Frame(vista_biblioteca, bg=COLOR_TARJETA)
-    barra_acciones_biblio.pack(fill="x", padx=30, pady=(0, 25))
+    barra_acciones_biblio.pack(fill="x", padx=25, pady=(0, 20))
 
     # Contenido de Acciones Rápidas biblioteca
     tk.Label(
@@ -683,7 +776,7 @@ def crear_ventana():
         bg=COLOR_TARJETA,
         fg=COLOR_TEXTO,
         font=(FUENTE, 10, "bold")
-    ).pack(side="left", padx=(20, 10), pady=15)
+    ).pack(side="left", padx=(10, 10), pady=15)
 
     var_nuevo_estado = tk.StringVar(value="Jugando")
     menu_nuevo_estado = tk.OptionMenu(
@@ -698,7 +791,7 @@ def crear_ventana():
         relief="flat",
         bd=0,
         highlightthickness=0,
-        font=(FUENTE, 10)
+        font=(FUENTE, 10, "bold")
     )
     menu_nuevo_estado["menu"].config(
         bg=SUPERFICIE_SECUNDARIA,
@@ -706,7 +799,7 @@ def crear_ventana():
         activebackground=COLOR_ACENTO,
         bd=0
     )
-    menu_nuevo_estado.pack(side="left", padx=(0, 12), pady=12)
+    menu_nuevo_estado.pack(side="left", padx=(0, 12), pady=12, ipadx=12, ipady=4)
 
     btn_cambiar_estado = tk.Button(
         barra_acciones_biblio,
@@ -715,10 +808,11 @@ def crear_ventana():
         fg=COLOR_FONDO,
         font=(FUENTE, 10, "bold"),
         relief="flat",
+        highlightthickness=0,
         bd=0,
         cursor="hand2"
     )
-    btn_cambiar_estado.pack(side="left", padx=(0, 15), pady=12, ipadx=12, ipady=4)
+    btn_cambiar_estado.pack(side="left", padx=(0, 12), pady=12, ipadx=12, ipady=4)
 
     lbl_mensaje_biblio = tk.Label(
         barra_acciones_biblio,
@@ -740,8 +834,6 @@ def crear_ventana():
         cursor="hand2"
     )
     btn_eliminar.pack(side="right", padx=20, pady=12, ipadx=12, ipady=4)
-
-
 
 
     # ======================================================================
@@ -811,7 +903,7 @@ def crear_ventana():
                 values=("Aún no hay videojuegos registrados.", "", ""),
             )
         else:
-            for indice, juego in enumerate(reversed(juegos[-15:])):
+            for indice, juego in enumerate(reversed(juegos[-11:])):
                 etiqueta = "par" if indice % 2 == 0 else "impar"
 
                 tabla_recientes.insert(
